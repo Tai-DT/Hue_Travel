@@ -522,6 +522,7 @@ Update booking status.
 | Code | Description |
 |------|-------------|
 | HT-VAL-001 | Validation error |
+| HT-VAL-002 | Validation conflict (e.g., Email already in use, invalid role/status/ID) |
 | HT-AUTH-001 | Unauthorized / invalid credentials |
 | HT-AUTH-003 | Forbidden |
 | HT-AUTH-007 | Registration failed / email already in use |

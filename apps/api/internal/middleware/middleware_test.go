@@ -3,6 +3,7 @@ package middleware
 import (
 	"net/http"
 	"net/http/httptest"
+	"os"
 	"testing"
 	"time"
 
@@ -228,5 +229,30 @@ func TestAuth_AllowsAccessToken(t *testing.T) {
 
 	if w.Code != http.StatusOK {
 		t.Errorf("expected 200, got %d", w.Code)
+	}
+}
+
+func TestSecurityHeadersCachesAppEnv(t *testing.T) {
+	gin.SetMode(gin.TestMode)
+
+	// Set initial ENV to production
+	os.Setenv("APP_ENV", "production")
+	middleware := SecurityHeaders()
+
+	// Change ENV after middleware is created
+	os.Setenv("APP_ENV", "development")
+
+	r := gin.New()
+	r.Use(middleware)
+	r.GET("/", func(c *gin.Context) { c.String(http.StatusOK, "ok") })
+
+	req := httptest.NewRequest(http.MethodGet, "/", nil)
+	w := httptest.NewRecorder()
+	r.ServeHTTP(w, req)
+
+	// Should still include HSTS because it was created in production mode
+	hsts := w.Header().Get("Strict-Transport-Security")
+	if hsts == "" {
+		t.Error("expected HSTS header to be present due to closure caching")
 	}
 }
