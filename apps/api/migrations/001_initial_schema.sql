@@ -167,7 +167,7 @@ CREATE INDEX idx_exp_rating ON experiences(rating DESC);
 -- ============================================
 CREATE TABLE bookings (
     id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
-    booking_code VARCHAR(20) UNIQUE NOT NULL, -- HT-XXXXXX
+    booking_code VARCHAR(20) UNIQUE NOT NULL CHECK (booking_code ~ '^HT-[A-Z0-9]{6}$'), -- HT-XXXXXX
     traveler_id UUID NOT NULL REFERENCES users(id),
     experience_id UUID NOT NULL REFERENCES experiences(id),
     guide_id UUID NOT NULL REFERENCES users(id),
@@ -275,7 +275,7 @@ CREATE UNIQUE INDEX idx_fav_user_place ON favorites(user_id, place_id) WHERE pla
 -- ============================================
 CREATE TABLE payouts (
     id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
-    payout_code VARCHAR(20) UNIQUE NOT NULL, -- PAY-XXXXXX
+    payout_code VARCHAR(20) UNIQUE NOT NULL CHECK (payout_code ~ '^PAY-[A-Z0-9]{6}$'), -- PAY-XXXXXX
     guide_id UUID NOT NULL REFERENCES users(id),
     period_start DATE NOT NULL,
     period_end DATE NOT NULL,
