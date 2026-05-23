@@ -1,11 +1,10 @@
 -- ============================================
 -- Huế Travel — Database Schema
--- PostgreSQL 16 + pgvector
+-- PostgreSQL 16
 -- ============================================
 
 -- Enable extensions
 CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
-CREATE EXTENSION IF NOT EXISTS "vector";
 CREATE EXTENSION IF NOT EXISTS "pg_trgm";
 
 -- ============================================
@@ -114,7 +113,6 @@ CREATE TABLE places (
     opening_hours JSONB,
     image_urls TEXT[] DEFAULT '{}',
     tags TEXT[] DEFAULT '{}',
-    embedding vector(384), -- for semantic search
     is_active BOOLEAN NOT NULL DEFAULT TRUE,
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
