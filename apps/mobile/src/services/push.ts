@@ -30,10 +30,14 @@ try {
   if (!isExpoGo) {
     Notifications = require('expo-notifications');
   } else {
-    console.log('[Push] Running in Expo Go — push notifications disabled (SDK 53+)');
+    if (__DEV__) {
+      console.log('[Push] Running in Expo Go — push notifications disabled (SDK 53+)');
+    }
   }
 } catch {
-  console.log('[Push] expo-notifications not available — using mock mode');
+  if (__DEV__) {
+    console.log('[Push] expo-notifications not available — using mock mode');
+  }
 }
 
 try {
@@ -75,7 +79,9 @@ class PushNotificationService {
     this.initialized = true;
 
     if (!Notifications) {
-      console.log('[Push] Running in mock mode (no expo-notifications)');
+      if (__DEV__) {
+        console.log('[Push] Running in mock mode (no expo-notifications)');
+      }
       return null;
     }
 
@@ -139,7 +145,9 @@ class PushNotificationService {
 
     // Check device (notifications don't work on simulator)
     if (Device && !Device.isDevice) {
-      console.log('[Push] Must use physical device for push notifications');
+      if (__DEV__) {
+        console.log('[Push] Must use physical device for push notifications');
+      }
       return null;
     }
 
@@ -154,7 +162,9 @@ class PushNotificationService {
     }
 
     if (finalStatus !== 'granted') {
-      console.log('[Push] Permission not granted');
+      if (__DEV__) {
+        console.log('[Push] Permission not granted');
+      }
       return null;
     }
 
@@ -165,7 +175,9 @@ class PushNotificationService {
         projectId ? { projectId } : undefined
       );
       this.expoPushToken = tokenData.data;
-      console.log(`[Push] Token: ${this.expoPushToken}`);
+      if (__DEV__) {
+        console.log(`[Push] Token: ${this.expoPushToken}`);
+      }
 
       // Register with backend
       await this.registerTokenWithBackend(this.expoPushToken);
@@ -183,7 +195,9 @@ class PushNotificationService {
   private async registerTokenWithBackend(token: string): Promise<void> {
     try {
       await api.registerDevice({ fcm_token: token, platform: Platform.OS });
-      console.log('[Push] Token registered with backend');
+      if (__DEV__) {
+        console.log('[Push] Token registered with backend');
+      }
     } catch (error) {
       console.warn('[Push] Backend registration failed:', error);
     }
@@ -270,7 +284,9 @@ class PushNotificationService {
    * Simulate a notification (for testing in development)
    */
   simulateNotification(notification: PushNotification): void {
-    console.log('[Push] Simulating notification:', notification);
+    if (__DEV__) {
+      console.log('[Push] Simulating notification:', notification);
+    }
     this.handleForegroundNotification(notification);
   }
 
