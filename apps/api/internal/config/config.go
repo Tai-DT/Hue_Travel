@@ -167,7 +167,7 @@ func (c *Config) Validate() error {
 
 	if strings.TrimSpace(c.JWT.Secret) == "" {
 		missing = append(missing, "JWT_SECRET")
-	} else if c.App.StrictMode && isDefaultSecret(c.JWT.Secret) {
+	} else if isDefaultSecret(c.JWT.Secret) {
 		missing = append(missing, "JWT_SECRET")
 	}
 
