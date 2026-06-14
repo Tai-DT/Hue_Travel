@@ -14,6 +14,67 @@ func init() {
 	gin.SetMode(gin.TestMode)
 }
 
+func TestIsOriginAllowed_StrictLocalhost(t *testing.T) {
+	tests := []struct {
+		name           string
+		origin         string
+		allowedOrigins []string
+		want           bool
+	}{
+		{
+			name:           "Valid explicit domain",
+			origin:         "https://huetravel.vn",
+			allowedOrigins: []string{"https://huetravel.vn"},
+			want:           true,
+		},
+		{
+			name:           "Valid localhost port 3000",
+			origin:         "http://localhost:3000",
+			allowedOrigins: []string{"https://huetravel.vn"}, // fallback development logic applies
+			want:           true,
+		},
+		{
+			name:           "Valid 127.0.0.1 port 8080",
+			origin:         "http://127.0.0.1:8080",
+			allowedOrigins: []string{}, // fallback logic applies
+			want:           true,
+		},
+		{
+			name:           "Attacker bypassing simple prefix match",
+			origin:         "http://localhost.attacker.com:3000",
+			allowedOrigins: []string{},
+			want:           false,
+		},
+		{
+			name:           "Attacker bypassing with trailing data",
+			origin:         "http://localhost:.attacker.com",
+			allowedOrigins: []string{},
+			want:           false,
+		},
+		{
+			name:           "Empty origin",
+			origin:         "",
+			allowedOrigins: []string{"*"},
+			want:           false,
+		},
+		{
+			name:           "Wildcard allowed",
+			origin:         "http://random.com",
+			allowedOrigins: []string{"*"},
+			want:           true,
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			got := isOriginAllowed(tt.origin, tt.allowedOrigins)
+			if got != tt.want {
+				t.Errorf("isOriginAllowed(%q, %v) = %v, want %v", tt.origin, tt.allowedOrigins, got, tt.want)
+			}
+		})
+	}
+}
+
 func TestAPIVersion_SetsHeader(t *testing.T) {
 	router := gin.New()
 	router.Use(APIVersion("1.0.0"))
