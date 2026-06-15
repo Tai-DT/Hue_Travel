@@ -22,9 +22,9 @@ type MessageReaction struct {
 }
 
 type ReactionSummary struct {
-	Emoji string `json:"emoji"`
-	Count int    `json:"count"`
-	Reacted bool `json:"reacted"` // current user reacted?
+	Emoji   string `json:"emoji"`
+	Count   int    `json:"count"`
+	Reacted bool   `json:"reacted"` // current user reacted?
 }
 
 type ReactionRepository struct {

@@ -11,24 +11,24 @@ import (
 // ============================================
 
 type LocalEvent struct {
-	ID            uuid.UUID  `json:"id"`
-	Title         string     `json:"title"`
-	Description   string     `json:"description"`
-	Category      string     `json:"category"`
-	LocationName  string     `json:"location_name"`
-	Lat           *float64   `json:"lat"`
-	Lng           *float64   `json:"lng"`
-	CoverImage    *string    `json:"cover_image"`
-	Organizer     *string    `json:"organizer"`
-	Price         int64      `json:"price"`
-	IsFree        bool       `json:"is_free"`
-	MaxAttendees  *int       `json:"max_attendees"`
-	AttendeeCount int        `json:"attendee_count"`
-	StartsAt      time.Time  `json:"starts_at"`
-	EndsAt        time.Time  `json:"ends_at"`
-	IsActive      bool       `json:"is_active"`
-	UserRSVP      string     `json:"user_rsvp,omitempty"`
-	CreatedAt     time.Time  `json:"created_at"`
+	ID            uuid.UUID `json:"id"`
+	Title         string    `json:"title"`
+	Description   string    `json:"description"`
+	Category      string    `json:"category"`
+	LocationName  string    `json:"location_name"`
+	Lat           *float64  `json:"lat"`
+	Lng           *float64  `json:"lng"`
+	CoverImage    *string   `json:"cover_image"`
+	Organizer     *string   `json:"organizer"`
+	Price         int64     `json:"price"`
+	IsFree        bool      `json:"is_free"`
+	MaxAttendees  *int      `json:"max_attendees"`
+	AttendeeCount int       `json:"attendee_count"`
+	StartsAt      time.Time `json:"starts_at"`
+	EndsAt        time.Time `json:"ends_at"`
+	IsActive      bool      `json:"is_active"`
+	UserRSVP      string    `json:"user_rsvp,omitempty"`
+	CreatedAt     time.Time `json:"created_at"`
 }
 
 // ============================================

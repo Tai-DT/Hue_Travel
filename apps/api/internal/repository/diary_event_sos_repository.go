@@ -16,18 +16,18 @@ import (
 // --- Diary ---
 
 type DiaryEntry struct {
-	ID           uuid.UUID  `json:"id"`
-	UserID       uuid.UUID  `json:"user_id"`
-	Title        string     `json:"title"`
-	Content      string     `json:"content"`
-	Mood         string     `json:"mood"`
-	LocationName *string    `json:"location_name"`
-	Lat          *float64   `json:"lat"`
-	Lng          *float64   `json:"lng"`
-	PhotoURLs    []string   `json:"photo_urls"`
-	IsPublic     bool       `json:"is_public"`
-	Weather      *string    `json:"weather"`
-	CreatedAt    time.Time  `json:"created_at"`
+	ID           uuid.UUID `json:"id"`
+	UserID       uuid.UUID `json:"user_id"`
+	Title        string    `json:"title"`
+	Content      string    `json:"content"`
+	Mood         string    `json:"mood"`
+	LocationName *string   `json:"location_name"`
+	Lat          *float64  `json:"lat"`
+	Lng          *float64  `json:"lng"`
+	PhotoURLs    []string  `json:"photo_urls"`
+	IsPublic     bool      `json:"is_public"`
+	Weather      *string   `json:"weather"`
+	CreatedAt    time.Time `json:"created_at"`
 }
 
 type DiaryRepository struct {
@@ -41,7 +41,9 @@ func NewDiaryRepository(pool *pgxpool.Pool) *DiaryRepository {
 func (r *DiaryRepository) Create(ctx context.Context, entry *DiaryEntry) error {
 	entry.ID = uuid.New()
 	entry.CreatedAt = time.Now()
-	if entry.Mood == "" { entry.Mood = "happy" }
+	if entry.Mood == "" {
+		entry.Mood = "happy"
+	}
 	_, err := r.pool.Exec(ctx, `
 		INSERT INTO diary_entries (id, user_id, title, content, mood, location_name, lat, lng, photo_urls, is_public, weather, created_at)
 		VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12)`,
@@ -51,11 +53,15 @@ func (r *DiaryRepository) Create(ctx context.Context, entry *DiaryEntry) error {
 }
 
 func (r *DiaryRepository) ListByUser(ctx context.Context, userID uuid.UUID, limit int) ([]DiaryEntry, error) {
-	if limit <= 0 || limit > 50 { limit = 20 }
+	if limit <= 0 || limit > 50 {
+		limit = 20
+	}
 	rows, err := r.pool.Query(ctx, `
 		SELECT id, user_id, title, content, mood, location_name, lat, lng, photo_urls, is_public, weather, created_at
 		FROM diary_entries WHERE user_id = $1 ORDER BY created_at DESC LIMIT $2`, userID, limit)
-	if err != nil { return nil, err }
+	if err != nil {
+		return nil, err
+	}
 	defer rows.Close()
 	var entries []DiaryEntry
 	for rows.Next() {
@@ -68,11 +74,15 @@ func (r *DiaryRepository) ListByUser(ctx context.Context, userID uuid.UUID, limi
 }
 
 func (r *DiaryRepository) ListPublic(ctx context.Context, limit int) ([]DiaryEntry, error) {
-	if limit <= 0 || limit > 50 { limit = 20 }
+	if limit <= 0 || limit > 50 {
+		limit = 20
+	}
 	rows, err := r.pool.Query(ctx, `
 		SELECT id, user_id, title, content, mood, location_name, lat, lng, photo_urls, is_public, weather, created_at
 		FROM diary_entries WHERE is_public = TRUE ORDER BY created_at DESC LIMIT $1`, limit)
-	if err != nil { return nil, err }
+	if err != nil {
+		return nil, err
+	}
 	defer rows.Close()
 	var entries []DiaryEntry
 	for rows.Next() {
@@ -87,24 +97,24 @@ func (r *DiaryRepository) ListPublic(ctx context.Context, limit int) ([]DiaryEnt
 // --- Events ---
 
 type LocalEvent struct {
-	ID            uuid.UUID  `json:"id"`
-	Title         string     `json:"title"`
-	Description   string     `json:"description"`
-	Category      string     `json:"category"`
-	LocationName  string     `json:"location_name"`
-	Lat           *float64   `json:"lat"`
-	Lng           *float64   `json:"lng"`
-	CoverImage    *string    `json:"cover_image"`
-	Organizer     *string    `json:"organizer"`
-	Price         int64      `json:"price"`
-	IsFree        bool       `json:"is_free"`
-	MaxAttendees  *int       `json:"max_attendees"`
-	AttendeeCount int        `json:"attendee_count"`
-	StartsAt      time.Time  `json:"starts_at"`
-	EndsAt        time.Time  `json:"ends_at"`
-	IsActive      bool       `json:"is_active"`
-	UserRSVP      string     `json:"user_rsvp,omitempty"`
-	CreatedAt     time.Time  `json:"created_at"`
+	ID            uuid.UUID `json:"id"`
+	Title         string    `json:"title"`
+	Description   string    `json:"description"`
+	Category      string    `json:"category"`
+	LocationName  string    `json:"location_name"`
+	Lat           *float64  `json:"lat"`
+	Lng           *float64  `json:"lng"`
+	CoverImage    *string   `json:"cover_image"`
+	Organizer     *string   `json:"organizer"`
+	Price         int64     `json:"price"`
+	IsFree        bool      `json:"is_free"`
+	MaxAttendees  *int      `json:"max_attendees"`
+	AttendeeCount int       `json:"attendee_count"`
+	StartsAt      time.Time `json:"starts_at"`
+	EndsAt        time.Time `json:"ends_at"`
+	IsActive      bool      `json:"is_active"`
+	UserRSVP      string    `json:"user_rsvp,omitempty"`
+	CreatedAt     time.Time `json:"created_at"`
 }
 
 type EventRepository struct {
@@ -116,7 +126,9 @@ func NewEventRepository(pool *pgxpool.Pool) *EventRepository {
 }
 
 func (r *EventRepository) ListUpcoming(ctx context.Context, category string, limit int) ([]LocalEvent, error) {
-	if limit <= 0 || limit > 50 { limit = 20 }
+	if limit <= 0 || limit > 50 {
+		limit = 20
+	}
 
 	query := `SELECT id, title, description, category, location_name, lat, lng,
 	          cover_image, organizer, price, is_free, max_attendees, attendee_count,
@@ -131,7 +143,9 @@ func (r *EventRepository) ListUpcoming(ctx context.Context, category string, lim
 	args = append(args, limit)
 
 	rows, err := r.pool.Query(ctx, query, args...)
-	if err != nil { return nil, err }
+	if err != nil {
+		return nil, err
+	}
 	defer rows.Close()
 	var events []LocalEvent
 	for rows.Next() {
@@ -154,7 +168,9 @@ func (r *EventRepository) GetByID(ctx context.Context, id uuid.UUID) (*LocalEven
 	).Scan(&e.ID, &e.Title, &e.Description, &e.Category, &e.LocationName, &e.Lat, &e.Lng,
 		&e.CoverImage, &e.Organizer, &e.Price, &e.IsFree, &e.MaxAttendees, &e.AttendeeCount,
 		&e.StartsAt, &e.EndsAt, &e.IsActive, &e.CreatedAt)
-	if err != nil { return nil, err }
+	if err != nil {
+		return nil, err
+	}
 	return &e, nil
 }
 
@@ -163,7 +179,9 @@ func (r *EventRepository) RSVP(ctx context.Context, eventID, userID uuid.UUID, s
 		INSERT INTO event_rsvps (event_id, user_id, status) VALUES ($1,$2,$3)
 		ON CONFLICT (event_id, user_id) DO UPDATE SET status = EXCLUDED.status`,
 		eventID, userID, status)
-	if err != nil { return err }
+	if err != nil {
+		return err
+	}
 	// Update count
 	r.pool.Exec(ctx, `
 		UPDATE local_events SET attendee_count = (
@@ -203,7 +221,9 @@ func (r *SOSRepository) CreateAlert(ctx context.Context, alert *SOSAlert) error 
 		INSERT INTO sos_alerts (id, user_id, alert_type, message, lat, lng, status, created_at)
 		VALUES ($1,$2,$3,$4,$5,$6,$7,$8)`,
 		alert.ID, alert.UserID, alert.AlertType, alert.Message, alert.Lat, alert.Lng, alert.Status, alert.CreatedAt)
-	if err != nil { return err }
+	if err != nil {
+		return err
+	}
 	r.pool.QueryRow(ctx, `SELECT full_name FROM users WHERE id=$1`, alert.UserID).Scan(&alert.UserName)
 	return nil
 }
@@ -222,6 +242,8 @@ func (r *SOSRepository) GetActive(ctx context.Context, userID uuid.UUID) (*SOSAl
 		FROM sos_alerts WHERE user_id = $1 AND status = 'active'
 		ORDER BY created_at DESC LIMIT 1`, userID,
 	).Scan(&a.ID, &a.UserID, &a.AlertType, &a.Message, &a.Lat, &a.Lng, &a.Status, &a.CreatedAt)
-	if err != nil { return nil, err }
+	if err != nil {
+		return nil, err
+	}
 	return &a, nil
 }

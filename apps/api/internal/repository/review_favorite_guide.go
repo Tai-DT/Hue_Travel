@@ -523,4 +523,3 @@ func (r *GuideProfileRepository) SearchAvailableGuides(ctx context.Context, spec
 	}
 	return guides, nil
 }
-

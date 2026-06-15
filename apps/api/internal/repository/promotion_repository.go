@@ -172,7 +172,10 @@ func (r *PromotionRepository) GetUserCoupons(ctx context.Context, userID uuid.UU
 	return scanPromotions(rows)
 }
 
-func scanPromotions(rows interface{ Next() bool; Scan(...interface{}) error }) ([]Promotion, error) {
+func scanPromotions(rows interface {
+	Next() bool
+	Scan(...interface{}) error
+}) ([]Promotion, error) {
 	var promos []Promotion
 	for rows.Next() {
 		var p Promotion

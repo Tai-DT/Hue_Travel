@@ -15,23 +15,23 @@ import (
 // ============================================
 
 type BlogPost struct {
-	ID          uuid.UUID  `json:"id"`
-	AuthorID    uuid.UUID  `json:"author_id"`
-	AuthorName  string     `json:"author_name,omitempty"`
-	AuthorAvatar *string   `json:"author_avatar,omitempty"`
-	Slug        string     `json:"slug"`
-	Title       string     `json:"title"`
-	Excerpt     *string    `json:"excerpt"`
-	Content     string     `json:"content"`
-	CoverImage  *string    `json:"cover_image"`
-	Tags        []string   `json:"tags"`
-	Category    string     `json:"category"`
-	ViewCount   int        `json:"view_count"`
-	LikeCount   int        `json:"like_count"`
-	IsFeatured  bool       `json:"is_featured"`
-	IsPublished bool       `json:"is_published"`
-	PublishedAt *time.Time `json:"published_at"`
-	CreatedAt   time.Time  `json:"created_at"`
+	ID           uuid.UUID  `json:"id"`
+	AuthorID     uuid.UUID  `json:"author_id"`
+	AuthorName   string     `json:"author_name,omitempty"`
+	AuthorAvatar *string    `json:"author_avatar,omitempty"`
+	Slug         string     `json:"slug"`
+	Title        string     `json:"title"`
+	Excerpt      *string    `json:"excerpt"`
+	Content      string     `json:"content"`
+	CoverImage   *string    `json:"cover_image"`
+	Tags         []string   `json:"tags"`
+	Category     string     `json:"category"`
+	ViewCount    int        `json:"view_count"`
+	LikeCount    int        `json:"like_count"`
+	IsFeatured   bool       `json:"is_featured"`
+	IsPublished  bool       `json:"is_published"`
+	PublishedAt  *time.Time `json:"published_at"`
+	CreatedAt    time.Time  `json:"created_at"`
 }
 
 type BlogComment struct {
@@ -70,8 +70,12 @@ func (r *BlogRepository) Create(ctx context.Context, post *BlogPost) error {
 }
 
 func (r *BlogRepository) ListPublished(ctx context.Context, category string, page, perPage int) ([]BlogPost, int64, error) {
-	if page < 1 { page = 1 }
-	if perPage < 1 || perPage > 50 { perPage = 10 }
+	if page < 1 {
+		page = 1
+	}
+	if perPage < 1 || perPage > 50 {
+		perPage = 10
+	}
 
 	where := "is_published = TRUE"
 	args := []interface{}{}
@@ -96,7 +100,9 @@ func (r *BlogRepository) ListPublished(ctx context.Context, category string, pag
 		WHERE `+where+`
 		ORDER BY b.is_featured DESC, b.published_at DESC
 		LIMIT $`+itoa(argIdx)+` OFFSET $`+itoa(argIdx+1), args...)
-	if err != nil { return nil, 0, err }
+	if err != nil {
+		return nil, 0, err
+	}
 	defer rows.Close()
 
 	var posts []BlogPost
@@ -120,7 +126,9 @@ func (r *BlogRepository) GetBySlug(ctx context.Context, slug string) (*BlogPost,
 	).Scan(&p.ID, &p.AuthorID, &p.AuthorName, &p.AuthorAvatar, &p.Slug, &p.Title, &p.Excerpt, &p.Content,
 		&p.CoverImage, &p.Tags, &p.Category, &p.ViewCount, &p.LikeCount,
 		&p.IsFeatured, &p.IsPublished, &p.PublishedAt, &p.CreatedAt)
-	if err != nil { return nil, err }
+	if err != nil {
+		return nil, err
+	}
 	// Increment views
 	r.pool.Exec(ctx, `UPDATE blog_posts SET view_count = view_count + 1 WHERE id = $1`, p.ID)
 	p.ViewCount++
@@ -144,7 +152,9 @@ func (r *BlogRepository) AddComment(ctx context.Context, blogID, userID uuid.UUI
 	c := &BlogComment{ID: uuid.New(), BlogID: blogID, UserID: userID, Content: content, CreatedAt: time.Now()}
 	_, err := r.pool.Exec(ctx, `INSERT INTO blog_comments (id, blog_id, user_id, content, created_at) VALUES ($1,$2,$3,$4,$5)`,
 		c.ID, c.BlogID, c.UserID, c.Content, c.CreatedAt)
-	if err != nil { return nil, err }
+	if err != nil {
+		return nil, err
+	}
 	r.pool.QueryRow(ctx, `SELECT full_name FROM users WHERE id=$1`, userID).Scan(&c.UserName)
 	return c, nil
 }
@@ -154,7 +164,9 @@ func (r *BlogRepository) ListComments(ctx context.Context, blogID uuid.UUID) ([]
 		SELECT c.id, c.blog_id, c.user_id, u.full_name, c.content, c.created_at
 		FROM blog_comments c JOIN users u ON u.id = c.user_id
 		WHERE c.blog_id = $1 ORDER BY c.created_at ASC`, blogID)
-	if err != nil { return nil, err }
+	if err != nil {
+		return nil, err
+	}
 	defer rows.Close()
 	var comments []BlogComment
 	for rows.Next() {
@@ -166,7 +178,9 @@ func (r *BlogRepository) ListComments(ctx context.Context, blogID uuid.UUID) ([]
 }
 
 func (r *BlogRepository) GetTrending(ctx context.Context, limit int) ([]BlogPost, error) {
-	if limit <= 0 || limit > 20 { limit = 10 }
+	if limit <= 0 || limit > 20 {
+		limit = 10
+	}
 	rows, err := r.pool.Query(ctx, `
 		SELECT b.id, b.author_id, u.full_name, u.avatar_url, b.slug, b.title, b.excerpt,
 		       b.cover_image, b.tags, b.category, b.view_count, b.like_count,
@@ -174,7 +188,9 @@ func (r *BlogRepository) GetTrending(ctx context.Context, limit int) ([]BlogPost
 		FROM blog_posts b JOIN users u ON u.id = b.author_id
 		WHERE b.is_published = TRUE
 		ORDER BY b.view_count DESC, b.like_count DESC LIMIT $1`, limit)
-	if err != nil { return nil, err }
+	if err != nil {
+		return nil, err
+	}
 	defer rows.Close()
 	var posts []BlogPost
 	for rows.Next() {

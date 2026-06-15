@@ -359,10 +359,10 @@ func (h *TranslateHandler) Translate(c *gin.Context) {
 	// Common translations for demo
 	translations := map[string]map[string]string{
 		"vi": {
-			"Xin chào":      "Hello",
-			"Cảm ơn":        "Thank you",
+			"Xin chào":       "Hello",
+			"Cảm ơn":         "Thank you",
 			"Bao nhiêu tiền": "How much does it cost?",
-			"Ở đâu":         "Where is it?",
+			"Ở đâu":          "Where is it?",
 		},
 	}
 
@@ -408,8 +408,8 @@ func (h *TranslateHandler) DetectLanguage(c *gin.Context) {
 	}
 
 	response.OK(c, gin.H{
-		"text":     req.Text,
-		"language": lang,
+		"text":       req.Text,
+		"language":   lang,
 		"confidence": 0.85,
 	})
 }
@@ -461,8 +461,8 @@ func (h *CollectionHandler) List(c *gin.Context) {
 
 func (h *CollectionHandler) AddItem(c *gin.Context) {
 	var req struct {
-		ItemType string `json:"item_type" binding:"required"`
-		ItemID   string `json:"item_id" binding:"required"`
+		ItemType string  `json:"item_type" binding:"required"`
+		ItemID   string  `json:"item_id" binding:"required"`
 		Note     *string `json:"note"`
 	}
 	if err := c.ShouldBindJSON(&req); err != nil {
