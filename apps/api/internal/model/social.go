@@ -24,15 +24,15 @@ type ChatMessage struct {
 }
 
 type ChatRoom struct {
-	ID            uuid.UUID       `json:"id"`
-	BookingID     *uuid.UUID      `json:"booking_id,omitempty"`
-	Participants  []uuid.UUID     `json:"participants"`
-	RoomType      string          `json:"room_type"` // direct, booking, group
-	LastMessage   *string         `json:"last_message,omitempty"`
-	LastMessageAt *time.Time      `json:"last_message_at,omitempty"`
-	UnreadCount   int             `json:"unread_count"`
-	CreatedAt     time.Time       `json:"created_at"`
-	UpdatedAt     time.Time       `json:"updated_at"`
+	ID               uuid.UUID        `json:"id"`
+	BookingID        *uuid.UUID       `json:"booking_id,omitempty"`
+	Participants     []uuid.UUID      `json:"participants"`
+	RoomType         string           `json:"room_type"` // direct, booking, group
+	LastMessage      *string          `json:"last_message,omitempty"`
+	LastMessageAt    *time.Time       `json:"last_message_at,omitempty"`
+	UnreadCount      int              `json:"unread_count"`
+	CreatedAt        time.Time        `json:"created_at"`
+	UpdatedAt        time.Time        `json:"updated_at"`
 	OtherParticipant *ChatParticipant `json:"other_participant,omitempty"`
 }
 
@@ -133,8 +133,8 @@ type Call struct {
 	RoomID      uuid.UUID  `json:"room_id"`
 	CallerID    uuid.UUID  `json:"caller_id"`
 	CallerName  string     `json:"caller_name,omitempty"`
-	CallType    string     `json:"call_type"`    // voice, video
-	Status      string     `json:"status"`       // ringing, ongoing, ended, missed, declined
+	CallType    string     `json:"call_type"` // voice, video
+	Status      string     `json:"status"`    // ringing, ongoing, ended, missed, declined
 	StartedAt   *time.Time `json:"started_at"`
 	EndedAt     *time.Time `json:"ended_at"`
 	DurationSec int        `json:"duration_secs"`

@@ -45,13 +45,13 @@ const (
 	MsgValidationError MessageKey = "validation_error"
 
 	// Auth
-	MsgLoginSuccess    MessageKey = "login_success"
-	MsgLoginFailed     MessageKey = "login_failed"
-	MsgTokenExpired    MessageKey = "token_expired"
-	MsgTokenInvalid    MessageKey = "token_invalid"
-	MsgLogoutSuccess   MessageKey = "logout_success"
-	MsgAccountDeleted  MessageKey = "account_deleted"
-	MsgProfileUpdated  MessageKey = "profile_updated"
+	MsgLoginSuccess   MessageKey = "login_success"
+	MsgLoginFailed    MessageKey = "login_failed"
+	MsgTokenExpired   MessageKey = "token_expired"
+	MsgTokenInvalid   MessageKey = "token_invalid"
+	MsgLogoutSuccess  MessageKey = "logout_success"
+	MsgAccountDeleted MessageKey = "account_deleted"
+	MsgProfileUpdated MessageKey = "profile_updated"
 
 	// Booking
 	MsgBookingCreated   MessageKey = "booking_created"
@@ -82,13 +82,13 @@ var messages = map[SupportedLocale]map[MessageKey]string{
 		MsgBadRequest:      "Dữ liệu không hợp lệ.",
 		MsgValidationError: "Vui lòng kiểm tra lại thông tin.",
 
-		MsgLoginSuccess:    "Đăng nhập thành công.",
-		MsgLoginFailed:     "Email hoặc mật khẩu không đúng.",
-		MsgTokenExpired:    "Phiên đăng nhập đã hết hạn.",
-		MsgTokenInvalid:    "Token không hợp lệ.",
-		MsgLogoutSuccess:   "Đăng xuất thành công.",
-		MsgAccountDeleted:  "Tài khoản đã được xoá.",
-		MsgProfileUpdated:  "Cập nhật hồ sơ thành công.",
+		MsgLoginSuccess:   "Đăng nhập thành công.",
+		MsgLoginFailed:    "Email hoặc mật khẩu không đúng.",
+		MsgTokenExpired:   "Phiên đăng nhập đã hết hạn.",
+		MsgTokenInvalid:   "Token không hợp lệ.",
+		MsgLogoutSuccess:  "Đăng xuất thành công.",
+		MsgAccountDeleted: "Tài khoản đã được xoá.",
+		MsgProfileUpdated: "Cập nhật hồ sơ thành công.",
 
 		MsgBookingCreated:   "Đặt chỗ thành công.",
 		MsgBookingConfirmed: "Đặt chỗ đã được xác nhận.",
@@ -112,13 +112,13 @@ var messages = map[SupportedLocale]map[MessageKey]string{
 		MsgBadRequest:      "Invalid request.",
 		MsgValidationError: "Please check your information.",
 
-		MsgLoginSuccess:    "Login successful.",
-		MsgLoginFailed:     "Invalid email or password.",
-		MsgTokenExpired:    "Session expired.",
-		MsgTokenInvalid:    "Invalid token.",
-		MsgLogoutSuccess:   "Logged out successfully.",
-		MsgAccountDeleted:  "Account has been deleted.",
-		MsgProfileUpdated:  "Profile updated.",
+		MsgLoginSuccess:   "Login successful.",
+		MsgLoginFailed:    "Invalid email or password.",
+		MsgTokenExpired:   "Session expired.",
+		MsgTokenInvalid:   "Invalid token.",
+		MsgLogoutSuccess:  "Logged out successfully.",
+		MsgAccountDeleted: "Account has been deleted.",
+		MsgProfileUpdated: "Profile updated.",
 
 		MsgBookingCreated:   "Booking created successfully.",
 		MsgBookingConfirmed: "Booking confirmed.",
@@ -142,13 +142,13 @@ var messages = map[SupportedLocale]map[MessageKey]string{
 		MsgBadRequest:      "リクエストが無効です。",
 		MsgValidationError: "入力内容をご確認ください。",
 
-		MsgLoginSuccess:    "ログイン成功。",
-		MsgLoginFailed:     "メールまたはパスワードが間違っています。",
-		MsgTokenExpired:    "セッションが期限切れです。",
-		MsgTokenInvalid:    "無効なトークンです。",
-		MsgLogoutSuccess:   "ログアウトしました。",
-		MsgAccountDeleted:  "アカウントが削除されました。",
-		MsgProfileUpdated:  "プロフィールを更新しました。",
+		MsgLoginSuccess:   "ログイン成功。",
+		MsgLoginFailed:    "メールまたはパスワードが間違っています。",
+		MsgTokenExpired:   "セッションが期限切れです。",
+		MsgTokenInvalid:   "無効なトークンです。",
+		MsgLogoutSuccess:  "ログアウトしました。",
+		MsgAccountDeleted: "アカウントが削除されました。",
+		MsgProfileUpdated: "プロフィールを更新しました。",
 
 		MsgBookingCreated:   "予約が完了しました。",
 		MsgBookingConfirmed: "予約が確認されました。",
@@ -172,13 +172,13 @@ var messages = map[SupportedLocale]map[MessageKey]string{
 		MsgBadRequest:      "잘못된 요청입니다.",
 		MsgValidationError: "입력 정보를 확인해 주세요.",
 
-		MsgLoginSuccess:    "로그인 성공.",
-		MsgLoginFailed:     "이메일 또는 비밀번호가 올바르지 않습니다.",
-		MsgTokenExpired:    "세션이 만료되었습니다.",
-		MsgTokenInvalid:    "유효하지 않은 토큰입니다.",
-		MsgLogoutSuccess:   "로그아웃 되었습니다.",
-		MsgAccountDeleted:  "계정이 삭제되었습니다.",
-		MsgProfileUpdated:  "프로필이 업데이트되었습니다.",
+		MsgLoginSuccess:   "로그인 성공.",
+		MsgLoginFailed:    "이메일 또는 비밀번호가 올바르지 않습니다.",
+		MsgTokenExpired:   "세션이 만료되었습니다.",
+		MsgTokenInvalid:   "유효하지 않은 토큰입니다.",
+		MsgLogoutSuccess:  "로그아웃 되었습니다.",
+		MsgAccountDeleted: "계정이 삭제되었습니다.",
+		MsgProfileUpdated: "프로필이 업데이트되었습니다.",
 
 		MsgBookingCreated:   "예약이 생성되었습니다.",
 		MsgBookingConfirmed: "예약이 확인되었습니다.",
@@ -202,13 +202,13 @@ var messages = map[SupportedLocale]map[MessageKey]string{
 		MsgBadRequest:      "请求无效。",
 		MsgValidationError: "请检查您的信息。",
 
-		MsgLoginSuccess:    "登录成功。",
-		MsgLoginFailed:     "邮箱或密码错误。",
-		MsgTokenExpired:    "会话已过期。",
-		MsgTokenInvalid:    "无效的令牌。",
-		MsgLogoutSuccess:   "已退出登录。",
-		MsgAccountDeleted:  "账号已删除。",
-		MsgProfileUpdated:  "个人资料已更新。",
+		MsgLoginSuccess:   "登录成功。",
+		MsgLoginFailed:    "邮箱或密码错误。",
+		MsgTokenExpired:   "会话已过期。",
+		MsgTokenInvalid:   "无效的令牌。",
+		MsgLogoutSuccess:  "已退出登录。",
+		MsgAccountDeleted: "账号已删除。",
+		MsgProfileUpdated: "个人资料已更新。",
 
 		MsgBookingCreated:   "预订创建成功。",
 		MsgBookingConfirmed: "预订已确认。",
@@ -232,13 +232,13 @@ var messages = map[SupportedLocale]map[MessageKey]string{
 		MsgBadRequest:      "अमान्य अनुरोध।",
 		MsgValidationError: "कृपया अपनी जानकारी जाँचें।",
 
-		MsgLoginSuccess:    "लॉगिन सफल।",
-		MsgLoginFailed:     "अमान्य ईमेल या पासवर्ड।",
-		MsgTokenExpired:    "सत्र समाप्त हो गया।",
-		MsgTokenInvalid:    "अमान्य टोकन।",
-		MsgLogoutSuccess:   "सफलतापूर्वक लॉग आउट हो गया।",
-		MsgAccountDeleted:  "खाता हटा दिया गया है।",
-		MsgProfileUpdated:  "प्रोफाइल अपडेट हो गई।",
+		MsgLoginSuccess:   "लॉगिन सफल।",
+		MsgLoginFailed:    "अमान्य ईमेल या पासवर्ड।",
+		MsgTokenExpired:   "सत्र समाप्त हो गया।",
+		MsgTokenInvalid:   "अमान्य टोकन।",
+		MsgLogoutSuccess:  "सफलतापूर्वक लॉग आउट हो गया।",
+		MsgAccountDeleted: "खाता हटा दिया गया है।",
+		MsgProfileUpdated: "प्रोफाइल अपडेट हो गई।",
 
 		MsgBookingCreated:   "बुकिंग सफलतापूर्वक बनाई गई।",
 		MsgBookingConfirmed: "बुकिंग की पुष्टि हो गई।",

@@ -47,7 +47,9 @@ func (h *BlogHandler) List(c *gin.Context) {
 		response.InternalError(c, "Không thể tải bài viết")
 		return
 	}
-	if posts == nil { posts = []repository.BlogPost{} }
+	if posts == nil {
+		posts = []repository.BlogPost{}
+	}
 	response.OK(c, gin.H{"posts": posts, "total": total, "page": page})
 }
 
@@ -67,7 +69,9 @@ func (h *BlogHandler) Trending(c *gin.Context) {
 		response.InternalError(c, "Không thể tải trending")
 		return
 	}
-	if posts == nil { posts = []repository.BlogPost{} }
+	if posts == nil {
+		posts = []repository.BlogPost{}
+	}
 	response.OK(c, gin.H{"posts": posts, "total": len(posts)})
 }
 
@@ -80,7 +84,9 @@ func (h *BlogHandler) ToggleLike(c *gin.Context) {
 	userID, _ := c.Get("user_id")
 	liked, _ := h.blogRepo.ToggleLike(c.Request.Context(), blogID, userID.(uuid.UUID))
 	action := "unliked"
-	if liked { action = "liked" }
+	if liked {
+		action = "liked"
+	}
 	response.OK(c, gin.H{"action": action})
 }
 
@@ -117,7 +123,9 @@ func (h *BlogHandler) ListComments(c *gin.Context) {
 		response.InternalError(c, "Không thể tải bình luận")
 		return
 	}
-	if comments == nil { comments = []repository.BlogComment{} }
+	if comments == nil {
+		comments = []repository.BlogComment{}
+	}
 	response.OK(c, gin.H{"comments": comments, "total": len(comments)})
 }
 
@@ -156,7 +164,9 @@ func (h *DiaryHandler) ListMine(c *gin.Context) {
 		response.InternalError(c, "Không thể tải nhật ký")
 		return
 	}
-	if entries == nil { entries = []repository.DiaryEntry{} }
+	if entries == nil {
+		entries = []repository.DiaryEntry{}
+	}
 	response.OK(c, gin.H{"entries": entries, "total": len(entries)})
 }
 
@@ -167,7 +177,9 @@ func (h *DiaryHandler) ListPublic(c *gin.Context) {
 		response.InternalError(c, "Không thể tải")
 		return
 	}
-	if entries == nil { entries = []repository.DiaryEntry{} }
+	if entries == nil {
+		entries = []repository.DiaryEntry{}
+	}
 	response.OK(c, gin.H{"entries": entries, "total": len(entries)})
 }
 
@@ -191,7 +203,9 @@ func (h *EventHandler) ListUpcoming(c *gin.Context) {
 		response.InternalError(c, "Không thể tải sự kiện")
 		return
 	}
-	if events == nil { events = []repository.LocalEvent{} }
+	if events == nil {
+		events = []repository.LocalEvent{}
+	}
 	response.OK(c, gin.H{"events": events, "total": len(events)})
 }
 
@@ -242,9 +256,9 @@ func NewSOSHandler(sosRepo *repository.SOSRepository) *SOSHandler {
 }
 
 type EmergencyContact struct {
-	Name    string `json:"name"`
-	Phone   string `json:"phone"`
-	Type    string `json:"type"`
+	Name  string `json:"name"`
+	Phone string `json:"phone"`
+	Type  string `json:"type"`
 }
 
 func (h *SOSHandler) SendSOS(c *gin.Context) {
@@ -253,7 +267,9 @@ func (h *SOSHandler) SendSOS(c *gin.Context) {
 		response.BadRequest(c, "HT-VAL-001", "Thiếu vị trí GPS")
 		return
 	}
-	if alert.AlertType == "" { alert.AlertType = "emergency" }
+	if alert.AlertType == "" {
+		alert.AlertType = "emergency"
+	}
 	userID, _ := c.Get("user_id")
 	alert.UserID = userID.(uuid.UUID)
 	if err := h.sosRepo.CreateAlert(c.Request.Context(), &alert); err != nil {
