@@ -67,3 +67,4 @@ backups/
 
 # Binaries
 apps/api/server
+*.tsbuildinfo
