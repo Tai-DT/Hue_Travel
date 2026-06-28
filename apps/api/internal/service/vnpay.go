@@ -184,6 +184,9 @@ func (s *VNPayService) VerifyCallback(params url.Values) (bool, *PaymentCallback
 	expectedHash := s.hmacSHA512(cfg.hashSecret, hashData)
 
 	if strings.TrimSpace(cfg.tmnCode) == "" || strings.TrimSpace(cfg.hashSecret) == "" {
+		if !cfg.fallbackEnabled {
+			return false, nil
+		}
 		// In mock mode, always verify
 		return true, &PaymentCallback{
 			TxnRef:        params.Get("vnp_TxnRef"),
