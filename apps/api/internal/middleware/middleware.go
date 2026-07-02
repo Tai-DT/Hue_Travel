@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"log/slog"
 	"net/http"
+	"net/url"
 	"os"
 	"strings"
 	"sync"
@@ -63,8 +64,10 @@ func isOriginAllowed(origin string, allowedOrigins []string) bool {
 	}
 
 	// In development, allow any localhost / loopback origin to avoid port friction.
-	if strings.HasPrefix(origin, "http://localhost:") || strings.HasPrefix(origin, "http://127.0.0.1:") {
-		return true
+	if u, err := url.Parse(origin); err == nil {
+		if u.Hostname() == "localhost" || u.Hostname() == "127.0.0.1" {
+			return true
+		}
 	}
 
 	return false
