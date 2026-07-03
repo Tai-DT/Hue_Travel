@@ -106,6 +106,25 @@ func TestValidateRequiresFCMServerKeyInStrictMode(t *testing.T) {
 	}
 }
 
+func TestValidateRejectsDefaultSecretUnconditionally(t *testing.T) {
+	cfg := &Config{
+		App: AppConfig{
+			StrictMode: false,
+		},
+		JWT: JWTConfig{
+			Secret: "your-super-secret-jwt-key-change-in-production",
+		},
+	}
+
+	err := cfg.Validate()
+	if err == nil {
+		t.Fatal("expected validation to fail when JWT_SECRET is a default value, even outside strict mode")
+	}
+	if !strings.Contains(err.Error(), "JWT_SECRET") {
+		t.Fatalf("expected JWT_SECRET in validation error, got %v", err)
+	}
+}
+
 func TestValidateRequiresVNPayReturnURLInStrictMode(t *testing.T) {
 	cfg := &Config{
 		App: AppConfig{
