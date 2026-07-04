@@ -54,6 +54,26 @@ func (h *ReportBlockHandler) CreateReport(c *gin.Context) {
 	response.Created(c, gin.H{"report": report})
 }
 
+func (h *ReportBlockHandler) ResolveReport(c *gin.Context) {
+	reportID, err := uuid.Parse(c.Param("id"))
+	if err != nil {
+		response.BadRequest(c, "HT-VAL-001", "ID không hợp lệ")
+		return
+	}
+	var req struct {
+		Status string `json:"status" binding:"required"`
+	}
+	if err := c.ShouldBindJSON(&req); err != nil {
+		response.BadRequest(c, "HT-VAL-001", "Dữ liệu không hợp lệ")
+		return
+	}
+	if err := h.repo.ResolveReport(c.Request.Context(), reportID, req.Status); err != nil {
+		response.InternalError(c, "Không thể cập nhật trạng thái")
+		return
+	}
+	response.OK(c, gin.H{"message": "Đã cập nhật trạng thái báo cáo"})
+}
+
 func (h *ReportBlockHandler) ListReports(c *gin.Context) {
 	status := c.Query("status")
 	reports, err := h.repo.ListReports(c.Request.Context(), status)

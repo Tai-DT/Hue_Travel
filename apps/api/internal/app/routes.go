@@ -278,6 +278,7 @@ func registerAdminRoutes(v1 *gin.RouterGroup, c *Container, jwtSecret string) {
 	// Reports (admin)
 	if c.ReportH != nil {
 		admin.GET("/reports", c.ReportH.ListReports)
+		admin.PUT("/reports/:id", c.ReportH.ResolveReport)
 	}
 }
 
