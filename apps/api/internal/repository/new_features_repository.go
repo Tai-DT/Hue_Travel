@@ -52,6 +52,11 @@ func (r *ReportBlockRepository) CreateReport(ctx context.Context, report *Report
 	return err
 }
 
+func (r *ReportBlockRepository) ResolveReport(ctx context.Context, reportID uuid.UUID, status string) error {
+	_, err := r.pool.Exec(ctx, `UPDATE reports SET status = $1 WHERE id = $2`, status, reportID)
+	return err
+}
+
 func (r *ReportBlockRepository) ListReports(ctx context.Context, status string) ([]Report, error) {
 	query := `SELECT id, reporter_id, target_type, target_id, reason, description, status, admin_note, created_at
 		FROM reports`

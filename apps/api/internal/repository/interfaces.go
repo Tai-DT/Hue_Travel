@@ -179,6 +179,7 @@ type SOSRepo interface {
 // ReportBlockRepo defines the contract for report and user block data access.
 type ReportBlockRepo interface {
 	CreateReport(ctx context.Context, report *Report) error
+	ResolveReport(ctx context.Context, reportID uuid.UUID, status string) error
 	ListReports(ctx context.Context, status string) ([]Report, error)
 	BlockUser(ctx context.Context, blockerID, blockedID uuid.UUID) error
 	UnblockUser(ctx context.Context, blockerID, blockedID uuid.UUID) error
